@@ -94,7 +94,7 @@ export const gerarRelatorio = (): string => {
   p('- `19084.mp4` 36,6–44,0 s: conversa que cita outras pessoas e um lugar — excluída para não expor terceiros nem inserir nomes sem confirmação.');
   p('- `19084.mp4` depois de 115,65 s no plano do abraço: o corte termina antes do fim do momento, por discrição.');
   p('- `19084.mp4` 120–130 s: conversas cruzadas, pouco inteligíveis.');
-  p('- `19088.mp4` 0–17,6 s e 30,8–48,4 s: primeira passagem do parabéns e repetição; ficou a passagem com melhor enquadramento e que termina na risada dele.');
+  p('- `19088.mp4` 0–17,6 s e 31,2–48,4 s: primeira passagem do parabéns e repetição; ficou a passagem com melhor enquadramento e que termina na risada dele.');
   p('- `19088.mp4` após 64,7 s: continuação da comemoração sem novo acontecimento visual.', '');
 
   p('## 4. Fotos utilizadas e omitidas', '');
