@@ -41,7 +41,7 @@ export const renderizarQuadro = async (composicao: 'Filme' | 'Capa', quadro: num
     output: saida,
     inputProps: props,
     imageFormat: formato,
-    jpegQuality: 94,
+    ...(formato === 'jpeg' ? { jpegQuality: 94 } : {}),
     ...opcoesComuns(),
   });
 };

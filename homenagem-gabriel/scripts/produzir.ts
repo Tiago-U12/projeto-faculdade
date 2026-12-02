@@ -56,7 +56,25 @@ const compartilhar = (video: string, audio: string, saida: string): void => {
   for (const suf of ['-0.log', '-0.log.mbtree']) if (existsSync(passlog + suf)) rmSync(passlog + suf);
 };
 
+/** Capa: renderiza em PNG (sem perdas) e grava o JPEG final em alta qualidade. */
+const gerarCapa = async (): Promise<void> => {
+  const capaPng = join(GERADO, 'capa.png');
+  await renderizarQuadro('Capa', 0, capaPng, {}, 'png');
+  rodar(ffmpeg(), ['-hide_banner', '-loglevel', 'error', '-y', '-i', capaPng, '-q:v', '2', '-pix_fmt', 'yuvj444p', join(SAIDA, ARQUIVOS.capa)]);
+  log(`capa: output/${ARQUIVOS.capa}`);
+};
+
 const main = async (): Promise<void> => {
+  if (process.argv.includes('--so-capa-e-validacao')) {
+    // retoma só o fim da produção (útil se os vídeos já foram gerados)
+    await gerarCapa();
+    const r = validar();
+    gerarRelatorio();
+    log('relatório: output/Relatorio_Edicao.md');
+    if (r.some((x) => !x.ok)) process.exit(1);
+    return;
+  }
+
   const t0 = Date.now();
   mkdirSync(SAIDA, { recursive: true });
 
@@ -90,9 +108,7 @@ const main = async (): Promise<void> => {
   juntar(videoSemAudio, join(GERADO, 'mix_com-trilha.wav'), join(SAIDA, ARQUIVOS.master), 320);
   juntar(videoSemAudio, join(GERADO, 'mix_sem-trilha.wav'), join(SAIDA, ARQUIVOS.semTrilha), 256);
   compartilhar(videoSemAudio, join(GERADO, 'mix_com-trilha.wav'), join(SAIDA, ARQUIVOS.compartilhar));
-  const capaPng = join(GERADO, 'capa.png');
-  await renderizarQuadro('Capa', 0, capaPng, {}, 'png');
-  rodar(ffmpeg(), ['-hide_banner', '-loglevel', 'error', '-y', '-i', capaPng, '-q:v', '2', '-pix_fmt', 'yuvj444p', join(SAIDA, ARQUIVOS.capa)]);
+  await gerarCapa();
 
   log('6/6 validação e relatório');
   const r = validar();

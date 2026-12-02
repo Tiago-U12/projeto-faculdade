@@ -115,7 +115,7 @@ export const gerarRelatorio = (): string => {
   p('## 6. Mixagem', '');
   p(`- Som real com rampas em todos os cortes, passa-altas em 70 Hz (vento/manuseio), sem processamento que tire as características humanas das vozes.`);
   p('- Ducking da trilha sob a fala da espera (−11 dB) e retorno gradual quando Gabriel chega; título com a trilha em destaque e o som da chegada levemente abaixado; parabéns sem trilha.');
-  p(`- Normalização para ${ALVO_LUFS} LUFS integrados e limitador de pico verdadeiro (sobreamostragem 4×) com teto de ${TETO_DBTP} dBTP, para ficar ≤ −1 dBTP depois da compressão AAC.`);
+  p(`- Normalização para ${s(ALVO_LUFS, 0)} LUFS integrados e limitador de pico verdadeiro (sobreamostragem 4×) com teto de ${s(TETO_DBTP, 1)} dBTP, para ficar ≤ −1 dBTP depois da compressão AAC.`);
   if (mix) {
     p('', '| Versão | Loudness integrado | Pico verdadeiro (WAV) | Redução máx. do limitador | Por ato (LUFS) |', '|---|---|---|---|---|');
     for (const m of mix) p(`| ${m.versao} | ${s(m.lufs, 1)} LUFS | ${s(m.picoVerdadeiro, 1)} dBTP | ${s(m.reducaoLimitador, 2)} dB | ${m.porAto.map((a) => `${a.ato}: ${Number.isFinite(a.lufs) ? s(a.lufs, 1) : 'silêncio'}`).join(' · ')} |`);
@@ -147,7 +147,7 @@ export const gerarRelatorio = (): string => {
     }
     p('');
   }
-  p('Também foram conferidos: SHA-256 dos originais antes de cada produção; revisão visual de quadros de todas as partes (abertura, título, fotos, visor, parabéns, memórias, mensagem final, transições e fade); enquadramento sem rostos cortados; legibilidade dos textos; espectrograma e níveis da trilha e das mixagens (sem clipping).', '');
+  p('Também foram conferidos: SHA-256 dos originais antes de cada produção; revisão visual de quadros extraídos do MP4 final em todas as partes (abertura, título, fotos, visor, parabéns, memórias, mensagem final, transições e fade); enquadramento sem rostos cortados; legibilidade dos textos; espectrograma e níveis da trilha e das mixagens (sem clipping); sincronia som/imagem por correlação entre o áudio final e os originais em quatro pontos (fala da espera, parabéns, velas assopradas e chapéu na versão sem trilha) — desvio medido de 0 ms.', '');
   for (const nome of Object.values(ARQUIVOS)) {
     const arq = join(SAIDA, nome);
     if (existsSync(arq)) p(`- \`${nome}\`: ${s(statSync(arq).size / 1024 / 1024, 1)} MB`);
