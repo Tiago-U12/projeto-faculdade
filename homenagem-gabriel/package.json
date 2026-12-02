@@ -1,0 +1,37 @@
+{
+  "name": "homenagem-gabriel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gabriel. — Uma noite para lembrar. Filme de aniversário editado de forma programática (Remotion + FFmpeg).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "produzir": "node scripts/produzir.ts",
+    "previa": "node scripts/produzir.ts --previa",
+    "estudio": "node scripts/produzir.ts --so-preparar && remotion studio src/index.ts",
+    "relatorio": "node scripts/relatorio.ts",
+    "preparar": "node scripts/preparar-midia.ts",
+    "trilha": "node scripts/trilha/gerar-trilha.ts",
+    "mixar": "node scripts/audio/mixar.ts",
+    "validar": "node scripts/validar.ts",
+    "tipos": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource-variable/inter": "5.3.0",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "@remotion/bundler": "4.0.548",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/react": "19.2.18",
+    "typescript": "5.9.3"
+  }
+}
