@@ -1,0 +1,11 @@
+# Mídia pessoal e arquivos gerados — NUNCA versionar (o repositório é público)
+midia/
+public/
+output/
+node_modules/
+.cache/
+*.mp4
+*.mov
+*.wav
+*.jpg
+*.png
